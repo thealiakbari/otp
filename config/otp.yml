@@ -1,0 +1,27 @@
+mode: local
+service_name: otp
+language: en
+db:
+  postgres:
+    host: otp-db
+    name: otp
+    port: 5432
+    username: postgres
+    password: postgres
+    driver: postgres
+    ssl: disable
+    appName: todoapp
+    migrations_url: file:./cmd/migration/scripts
+    transaction_timeout: 120000
+    max_idle_connection: 10
+    max_open_connection: 10
+    conn_max_lifetime: 120000
+core:
+  http:
+    address: ":1212"
+    port: 1212
+  auth:
+    jwt_secret_key: test
+    ttl: 10m
+    otp_period: 120
+    otp_length: 6

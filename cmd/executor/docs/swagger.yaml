@@ -1,0 +1,414 @@
+basePath: /api/v1
+definitions:
+  dto.CreateUserRequest:
+    properties:
+      phoneNumber:
+        type: string
+      username:
+        type: string
+    required:
+    - phoneNumber
+    - username
+    type: object
+  dto.SignInRequest:
+    properties:
+      phoneNumber:
+        type: string
+    required:
+    - phoneNumber
+    type: object
+  dto.UpdateUserRequest:
+    properties:
+      phoneNumber:
+        type: string
+      username:
+        type: string
+    required:
+    - phoneNumber
+    - username
+    type: object
+  dto.User:
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: string
+      phoneNumber:
+        type: string
+      updatedAt:
+        type: string
+      username:
+        type: string
+    type: object
+  dto.VerifyOtpRequest:
+    properties:
+      otpCode:
+        type: string
+      page:
+        default: 1
+        description: Starts from 1
+        minimum: 1
+        type: integer
+      pageSize:
+        default: 12
+        type: integer
+      phoneNumber:
+        type: string
+    required:
+    - otpCode
+    - phoneNumber
+    type: object
+  dto.VerifyOtpResponse:
+    properties:
+      accessToken:
+        type: string
+    type: object
+  response.ErrSwaggerResponse:
+    properties:
+      meta:
+        properties:
+          causes:
+            items: {}
+            type: array
+          code:
+            type: integer
+          message:
+            type: string
+        type: object
+      payload:
+        additionalProperties: true
+        type: object
+    type: object
+  response.ErrValidationSwaggerResponse:
+    properties:
+      meta:
+        properties:
+          causes:
+            items:
+              properties:
+                field:
+                  type: string
+                message:
+                  type: string
+              type: object
+            type: array
+          code:
+            type: integer
+          message:
+            type: string
+        type: object
+      payload:
+        additionalProperties: true
+        type: object
+    type: object
+info:
+  contact:
+    name: OTP Application
+    url: https://swagger.io/support
+  termsOfService: http://swagger.io/terms/
+paths:
+  /auth/sign-in:
+    post:
+      consumes:
+      - application/json
+      description: This api for sign-in and signup
+      parameters:
+      - description: Contains information to set data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SignInRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/response.ErrValidationSwaggerResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+      summary: SignIn and Signup
+      tags:
+      - auth
+  /auth/verify-otp:
+    post:
+      consumes:
+      - application/json
+      description: This api for verify otp code
+      parameters:
+      - description: Contains information to set data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.VerifyOtpRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VerifyOtpResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/response.ErrValidationSwaggerResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+      summary: Verify OTP
+      tags:
+      - auth
+  /users:
+    post:
+      consumes:
+      - application/json
+      description: This api for create poll
+      parameters:
+      - description: Contains information to set data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/response.ErrValidationSwaggerResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+      security:
+      - Bearer: []
+      summary: Create User
+      tags:
+      - user-items
+  /users/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: This api for delete poll
+      parameters:
+      - description: User Id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/response.ErrValidationSwaggerResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+      security:
+      - Bearer: []
+      summary: Delete User
+      tags:
+      - user-items
+    get:
+      consumes:
+      - application/json
+      description: This api for poll by id
+      parameters:
+      - description: User Id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/response.ErrValidationSwaggerResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+      security:
+      - Bearer: []
+      summary: Get User By Id
+      tags:
+      - user-items
+    put:
+      consumes:
+      - application/json
+      description: This api for update poll
+      parameters:
+      - description: User Id
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Contains information to set data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/response.ErrValidationSwaggerResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+      security:
+      - Bearer: []
+      summary: Update User
+      tags:
+      - user-items
+  /users/purge/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: This api for purge poll
+      parameters:
+      - description: User Id
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/response.ErrValidationSwaggerResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrSwaggerResponse'
+      security:
+      - Bearer: []
+      summary: Purge User
+      tags:
+      - user-items
+securityDefinitions:
+  Bearer:
+    description: '"Type ''Bearer TOKEN'' to correctly set the Authorization Bearer"'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

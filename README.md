@@ -1,6 +1,6 @@
-# Todo Service
+# OTP Service
 
-A simple **Todo Service** built with **Go**, **PostgreSQL**, and **Hexagonal Architecture** principles.  
+A simple **OTP Service** built with **Go**, **PostgreSQL**, and **Hexagonal Architecture** principles.  
 The service exposes a REST API to manage `OtpApp` entities and runs inside Docker with automatic database migrations.
 
 ---
@@ -56,7 +56,7 @@ make run-docker
 This will:
 
 - Start PostgresSQL
-- Run the Todo service on **port 1212**
+- Run the OTP service on **port 1212**
 - Apply database migrations automatically
 
 ---
